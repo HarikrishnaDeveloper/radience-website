@@ -14,9 +14,9 @@ import { ParallaxLayer, ParallaxScene } from "@/components/mascot/Parallax";
 import { Robot } from "@/components/mascot/Robot";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Radience | Digital Products, SaaS Platforms & Technology Solutions",
+  title: "Radience | Competitive Exam Learning Apps & Digital Products",
   description:
-    "Discover Radience, an Indian technology and digital product company building SaaS platforms, business software and innovative digital solutions.",
+    "Radience builds learning apps for competitive exams, starting with Radience Group 4 for TNPSC Group 4, alongside business software and SaaS platforms.",
   path: "/",
   keywords: [
     "Radience",
@@ -26,7 +26,7 @@ export const metadata: Metadata = buildPageMetadata({
     "SaaS platforms",
     "business software solutions",
     "Radience Group 4",
-    "Education Technology India",
+    "competitive exam learning apps",
   ],
 });
 
@@ -197,9 +197,9 @@ export default function HomePage() {
                         Expanding the Radience Portfolio
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                        Alongside Radience Group 4, we engineer business software, SaaS
-                        platforms, and digital solutions designed around real operational
-                        and learning challenges.
+                        Radience Group 4 is our first competitive-exam learning app. We plan
+                        to add more exams and learning products, alongside our business
+                        software and SaaS work.
                       </p>
                     </div>
                     <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-200 pt-5">

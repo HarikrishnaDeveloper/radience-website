@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site-config";
 import { PRODUCTS } from "@/data/products";
+import { PRODUCT_GUIDES } from "@/data/guides";
 import { INSIGHTS } from "@/data/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,14 +20,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productRoutes = PRODUCTS.map((product) => ({
     url: absoluteUrl(`/products/${product.slug}/`),
-    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
+  const guideRoutes = PRODUCT_GUIDES.map((guide) => ({
+    url: absoluteUrl(`/products/${guide.productSlug}/${guide.slug}/`),
+    lastModified: guide.updated,
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));
 
   const insightRoutes = INSIGHTS.map((article) => ({
     url: absoluteUrl(`/insights/${article.slug}/`),
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));
@@ -34,11 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((route) => ({
       url: absoluteUrl(route.path),
-      lastModified: new Date(),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     ...productRoutes,
+    ...guideRoutes,
     ...insightRoutes,
   ];
 }

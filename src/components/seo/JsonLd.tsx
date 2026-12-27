@@ -28,7 +28,7 @@ export function OrganizationAndWebsiteJsonLd() {
     logo: absoluteUrl("/brand/di-tile.png"),
     slogan: SITE_CONFIG.tagline,
     description:
-      "Radience is an Indian technology and digital product company building SaaS platforms, business software, customer engagement tools, and education technology.",
+      "Radience is an Indian digital product company building learning apps for competitive exams, starting with Radience Group 4 for TNPSC Group 4, alongside business software and SaaS platforms.",
     ...(SITE_CONFIG.contact.email ? { email: SITE_CONFIG.contact.email } : {}),
     ...(SITE_CONFIG.contact.phone ? { telephone: SITE_CONFIG.contact.phone } : {}),
     address: {
@@ -61,10 +61,10 @@ export function OrganizationAndWebsiteJsonLd() {
 export function SoftwareApplicationJsonLd({ product }: { product: ProductItem }) {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": product.platform === "Android" ? "MobileApplication" : "WebApplication",
     name: product.name,
     applicationCategory: product.seo.applicationCategory,
-    operatingSystem: "Web",
+    operatingSystem: product.platform,
     description: product.summary,
     url: absoluteUrl(`/products/${product.slug}/`),
     creator: {

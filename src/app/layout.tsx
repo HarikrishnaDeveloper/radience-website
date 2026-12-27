@@ -16,11 +16,11 @@ import { OrganizationAndWebsiteJsonLd } from "@/components/seo/JsonLd";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "Radience | Digital Products, SaaS Platforms & Technology Solutions",
+    default: "Radience | Competitive Exam Learning Apps & Digital Products",
     template: "%s",
   },
   description:
-    "Discover Radience, an Indian technology and digital product company building SaaS platforms, business software and innovative digital solutions.",
+    "Radience builds learning apps for competitive exams, starting with Radience Group 4 for TNPSC Group 4, alongside business software and SaaS platforms.",
   applicationName: SITE_CONFIG.brandName,
   authors: [{ name: SITE_CONFIG.brandName, url: SITE_CONFIG.siteUrl }],
   creator: SITE_CONFIG.brandName,

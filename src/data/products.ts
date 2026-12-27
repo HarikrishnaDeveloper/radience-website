@@ -11,6 +11,9 @@ export type ProductCategory =
 export interface ProductItem {
   slug: string;
   name: string;
+  /** Search-focused page heading; the name stays the brand */
+  headline: string;
+  platform: "Android" | "Web";
   shortTagline: string;
   category: ProductCategory;
   domainLabel: string;
@@ -24,6 +27,8 @@ export interface ProductItem {
     description: string;
   }[];
   designedFor: string[];
+  faqs: { question: string; answer: string }[];
+  disclaimer?: string;
   relatedSolutionSlug: string;
   externalUrl?: string;
   seo: {
@@ -38,59 +43,79 @@ export const PRODUCTS: ProductItem[] = [
   {
     slug: "group-4",
     name: "Radience Group 4",
-    shortTagline: "Digital learning and competitive examination preparation platform.",
+    headline: "TNPSC Group 4 Preparation App",
+    platform: "Android",
+    shortTagline: "Practice questions, mock tests and previous year papers in Tamil and English.",
     category: "EdTech",
-    domainLabel: "EdTech · Exam Preparation",
+    domainLabel: "TNPSC Group 4 · Exam Preparation",
     ownershipType: "Radience Product",
     ownershipNote:
-      "Owned and developed by Radience under its Education Technology product vertical.",
+      "Owned and developed by Radience as its first competitive-exam learning product.",
     summary:
-      "A digital learning platform focused on competitive examination preparation.",
+      "Radience Group 4 helps you prepare for the TNPSC Group 4 exam with 10,000 practice questions, 20 previous year papers and timed mock tests.",
     homepageDescription:
-      "A digital learning platform focused on competitive examination preparation.",
+      "TNPSC Group 4 practice questions, mock tests and previous year papers in Tamil and English.",
     overview: [
-      "Learners preparing for competitive examinations need structured study pathways, consistent practice, and clear feedback without unnecessary distraction.",
-      "Radience Group 4 brings focused digital learning workflows to competitive exam aspirants, combining accessible interface design with disciplined preparation tools.",
+      "TNPSC Group 4 is one paper covering General Tamil, General Studies, and Aptitude and Mental Ability. Radience Group 4 follows the same structure, so every practice session relates to a part of the exam.",
+      "Learn topic by topic with short sets and explanations. When you are ready, sit a real past paper against the clock and review what you missed.",
     ],
     focusAreas: [
       {
-        title: "Structured Exam Preparation",
+        title: "10,000 practice questions",
         description:
-          "Organize study modules and practice material around clear examination milestones and topics.",
+          "Fifteen subjects and 131 topics, each split into short stages with an explanation for every answer.",
       },
       {
-        title: "Accessible Learning Experience",
+        title: "20 previous year papers",
         description:
-          "Designed to load quickly and remain straightforward across mobile and desktop devices.",
+          "Real General Tamil, General Studies and General English papers from seven exams between 2012 and 2025.",
       },
       {
-        title: "Focused Practice Workflows",
+        title: "Timed mock tests",
         description:
-          "Help learners build consistency through clear assessment and revision experiences.",
+          "Exam mode gives you 90 minutes for 100 questions, scores you in marks and lets you review every answer.",
       },
       {
-        title: "Scalable EdTech Architecture",
+        title: "Tamil and English",
         description:
-          "Built on reliable web and API foundations so content and learning workflows remain responsive.",
+          "Every practice question and explanation is in both languages. Switch at any time.",
       },
     ],
     designedFor: [
-      "Competitive examination aspirants seeking structured digital preparation",
-      "Learners accessing study workflows across mobile and desktop devices",
-      "Education initiatives focused on accessible, distraction-free preparation",
+      "First-time TNPSC Group 4 candidates who want a clear place to start",
+      "Repeat candidates working on speed and weak topics",
+      "Tamil-medium and English-medium learners",
     ],
+    faqs: [
+      {
+        question: "What is Radience Group 4?",
+        answer:
+          "It is an exam preparation app from Radience for the TNPSC Group 4 exam (Combined Civil Services Examination IV). It offers practice questions, mock tests and previous year papers.",
+      },
+      {
+        question: "What is the TNPSC Group 4 exam pattern?",
+        answer:
+          "One objective paper of 200 questions for 300 marks in three hours: 100 questions in General Tamil, 75 in General Studies, and 25 in Aptitude and Mental Ability.",
+      },
+      {
+        question: "Do I need an account to practise?",
+        answer: "No. An account is optional.",
+      },
+    ],
+    disclaimer:
+      "Radience Group 4 is an independent preparation app. It is not affiliated with or endorsed by the Tamil Nadu Public Service Commission (TNPSC). Check tnpsc.gov.in for official notifications.",
     relatedSolutionSlug: "education-technology",
     externalUrl: process.env.NEXT_PUBLIC_GROUP4_URL?.trim() || undefined,
     seo: {
-      title: "Radience Group 4 | Competitive Exam Preparation Platform — Radience",
+      title: "TNPSC Group 4 Preparation App | Radience Group 4",
       description:
-        "Radience Group 4 is a digital learning platform focused on structured, accessible competitive examination preparation.",
+        "Prepare for TNPSC Group 4 with 10,000 practice questions, timed mock tests and 20 previous year papers in Tamil and English. A Radience learning app.",
       keywords: [
+        "TNPSC Group 4 preparation",
+        "TNPSC Group 4 app",
+        "TNPSC Group 4 exam preparation in Tamil",
         "Radience Group 4",
-        "online exam preparation platform",
-        "competitive exam app",
-        "EdTech India",
-        "Radience EdTech",
+        "Group4",
       ],
       applicationCategory: "EducationalApplication",
     },

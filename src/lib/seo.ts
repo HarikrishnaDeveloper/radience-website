@@ -8,6 +8,7 @@ interface BuildMetadataOptions {
   keywords?: string[];
   type?: "website" | "article";
   publishedTime?: string;
+  locale?: "en_IN" | "ta_IN";
 }
 
 export function buildPageMetadata({
@@ -17,6 +18,7 @@ export function buildPageMetadata({
   keywords,
   type = "website",
   publishedTime,
+  locale = "en_IN",
 }: BuildMetadataOptions): Metadata {
   const canonical = absoluteUrl(path);
 
@@ -32,7 +34,7 @@ export function buildPageMetadata({
       description,
       url: canonical,
       siteName: SITE_CONFIG.brandName,
-      locale: "en_IN",
+      locale,
       type,
       ...(publishedTime ? { publishedTime } : {}),
       images: [

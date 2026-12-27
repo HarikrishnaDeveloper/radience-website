@@ -2,12 +2,16 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
+import { getGuidesForProduct } from "@/data/guides";
 import { SOLUTION_PILLARS } from "@/data/solutions";
 import { buildPageMetadata } from "@/lib/seo";
 import { SoftwareApplicationJsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { FaqList } from "@/components/products/FaqList";
+import { GuideLinks } from "@/components/products/GuideLinks";
+import { ProductAction } from "@/components/products/ProductAction";
 import { ProductMockup } from "@/components/products/ProductMockup";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 
@@ -77,7 +81,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
 
               <h1 className="mt-5 text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl">
-                {product.name}
+                {product.headline}
               </h1>
 
               <p className="mt-4 text-lg font-medium text-navy-800">
@@ -88,26 +92,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {product.summary}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href={`/contact/?product=${encodeURIComponent(product.name)}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-electric-600"
-                >
-                  Enquire About {product.name}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                {product.externalUrl ? (
-                  <a
-                    href={product.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900"
-                  >
-                    Visit Platform
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : null}
+              <div className="mt-8">
+                <ProductAction product={product} />
               </div>
 
               <p className="mt-6 text-xs text-slate-500">{product.ownershipNote}</p>
@@ -126,7 +112,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl">
-                Product Overview
+                About {product.name}
               </h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-600">
                 {product.overview.map((paragraph, idx) => (
@@ -154,7 +140,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             <div className="lg:col-span-7">
               <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl">
-                Core Workflow Focus
+                What You Get
               </h2>
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {product.focusAreas.map((area) => (
@@ -198,6 +184,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </div>
       </section>
+
+      <GuideLinks
+        heading={`Explore ${product.name}`}
+        guides={getGuidesForProduct(product.slug)}
+      />
+
+      <div className="bg-white py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <FaqList heading="Common questions" faqs={product.faqs} />
+        </div>
+      </div>
 
       {/* Other products navigation */}
       {otherProducts.length > 0 ? (

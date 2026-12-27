@@ -8,14 +8,14 @@ import { ProductsExplorer } from "@/components/products/ProductsExplorer";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Digital Products & Platforms | Radience",
+  title: "Competitive Exam Learning Apps & Products | Radience",
   description:
-    "Explore Radience's digital product portfolio including Radience Group 4, our competitive examination preparation platform, and our product engineering capabilities.",
+    "Explore Radience products, starting with Radience Group 4: practice questions, mock tests and previous year papers for the TNPSC Group 4 exam.",
   path: "/products/",
   keywords: [
     "Radience products",
     "Radience Group 4",
-    "EdTech platform India",
+    "competitive exam learning apps",
     "SaaS platforms India",
     "digital product portfolio",
   ],
