@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #061021;
+  --color-navy-900: #0a192f;
+  --color-navy-800: #112240;
+  --color-navy-700: #1d3557;
+  --color-electric-700: #0047cc;
+  --color-electric-600: #005ce6;
+  --color-electric-500: #0066ff;
+  --color-electric-400: #3385ff;
+  --color-electric-100: #e6f0ff;
+  --color-electric-50: #f2f7ff;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #0a192f;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #e6f0ff;
+    color: #0a192f;
+  }
+}
+
+/* Subtle architectural grid background for hero and accent bands */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(10, 25, 47, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 25, 47, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Lightweight entrance reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
