@@ -25,7 +25,7 @@ export function OrganizationAndWebsiteJsonLd() {
     name: SITE_CONFIG.brandName,
     legalName: SITE_CONFIG.legalName,
     url: SITE_CONFIG.siteUrl,
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/brand/di-tile.png"),
     slogan: SITE_CONFIG.tagline,
     description:
       "Radience is an Indian technology and digital product company building SaaS platforms, business software, customer engagement tools, and education technology.",
@@ -109,7 +109,7 @@ export function ArticleJsonLd({ article }: { article: InsightArticle }) {
       url: SITE_CONFIG.siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/icon.svg"),
+        url: absoluteUrl("/brand/di-tile.png"),
       },
     },
     author: {

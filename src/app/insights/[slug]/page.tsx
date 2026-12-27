@@ -55,7 +55,7 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
       <ArticleJsonLd article={article} />
 
       <article>
-        <header className="border-b border-slate-200 bg-white bg-grid-subtle py-14 sm:py-20">
+        <header className="bg-electric-100 py-14 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Breadcrumbs
               items={[

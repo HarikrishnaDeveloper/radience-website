@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = {
@@ -7,7 +9,10 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const tile = await readFile(join(process.cwd(), "public/brand/di-tile.png"));
+  const tileSrc = `data:image/png;base64,${tile.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -17,30 +22,15 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0A192F",
+          backgroundColor: "#1F0A5C",
           color: "#FFFFFF",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-          <div
-            style={{
-              width: "52px",
-              height: "52px",
-              borderRadius: "14px",
-              backgroundColor: "#112240",
-              border: "2px solid #26426E",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "28px",
-              fontWeight: 700,
-              color: "#FFFFFF",
-            }}
-          >
-            R
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={tileSrc} width={68} height={68} alt="" />
           <span style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "-0.02em" }}>
             Radience
           </span>
@@ -51,7 +41,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "20px",
               fontWeight: 600,
-              color: "#3385FF",
+              color: "#C8A6FF",
               letterSpacing: "0.06em",
               textTransform: "uppercase",
             }}
@@ -75,10 +65,10 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #1E3A5F",
+            borderTop: "1px solid #431CA6",
             paddingTop: "28px",
             fontSize: "22px",
-            color: "#CBD5E1",
+            color: "#DECAFF",
           }}
         >
           <span>SaaS Platforms · Business Software · EdTech · Digital Platforms</span>

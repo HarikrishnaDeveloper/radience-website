@@ -1,10 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { Robot } from "@/components/mascot/Robot";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6 lg:px-8">
+    <section className="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+      <Robot className="mb-8 w-44" />
       <span className="rounded-full bg-electric-50 px-3.5 py-1 text-xs font-semibold text-electric-600">
         404 — Page Not Found
       </span>

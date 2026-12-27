@@ -1,16 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-950: #061021;
-  --color-navy-900: #0a192f;
-  --color-navy-800: #112240;
-  --color-navy-700: #1d3557;
-  --color-electric-700: #0047cc;
-  --color-electric-600: #005ce6;
-  --color-electric-500: #0066ff;
-  --color-electric-400: #3385ff;
-  --color-electric-100: #e6f0ff;
-  --color-electric-50: #f2f7ff;
+  /* Sampled from the Radience mark: indigo ink, violet and magenta */
+  --color-navy-950: #13063a;
+  --color-navy-900: #1f0a5c;
+  --color-navy-800: #2f1280;
+  --color-navy-700: #431ca6;
+  --color-electric-700: #5711c2;
+  --color-electric-600: #6a1bdc;
+  --color-electric-500: #7a2af0;
+  --color-electric-400: #a870ff;
+  --color-electric-300: #c8a6ff;
+  --color-electric-200: #decaff;
+  --color-electric-100: #ede2ff;
+  --color-electric-50: #f7f2ff;
+  --color-magenta-500: #e01cf0;
+
+  /* Neutrals carry a trace of the brand violet */
+  --color-slate-50: #faf8fd;
+  --color-slate-100: #f3eff9;
+  --color-slate-200: #e5dff0;
+  --color-slate-300: #cdc4de;
+  --color-slate-400: #a196b7;
+  --color-slate-500: #6f6489;
+  --color-slate-600: #52486b;
+  --color-slate-700: #3d3355;
+  --color-slate-800: #33235f;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -19,7 +34,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #0a192f;
+    color: #1f0a5c;
     background-color: #ffffff;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -35,17 +50,55 @@
   }
 
   ::selection {
-    background-color: #e6f0ff;
-    color: #0a192f;
+    background-color: #decaff;
+    color: #1f0a5c;
   }
 }
 
-/* Subtle architectural grid background for hero and accent bands */
-.bg-grid-subtle {
-  background-image:
-    linear-gradient(to right, rgba(10, 25, 47, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 25, 47, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Parallax: ParallaxScene sets --px, --py and --sp; each layer sets its depth */
+.parallax-layer {
+  transform: translate3d(
+    calc(var(--px, 0) * var(--layer-pointer, 0px)),
+    calc(var(--py, 0) * var(--layer-pointer, 0px) * 0.6 + var(--sp, 0) * var(--layer-scroll, 0px)),
+    0
+  );
+  will-change: transform;
+}
+
+/* The dot of the "i", shaded as in the logo */
+.letter-dot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(215deg, #f01cf5 8%, #8f17e0 48%, #2c0a94 92%);
+  animation: dot-hover 3.2s ease-in-out infinite alternate;
+}
+
+.letter-dot-light {
+  background: linear-gradient(215deg, #ffffff 30%, #decaff 95%);
+  color: var(--color-electric-700);
+}
+
+.dot-number {
+  animation: dot-number 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dot-hover {
+  from {
+    transform: translateY(5%);
+  }
+  to {
+    transform: translateY(-9%);
+  }
+}
+
+@keyframes dot-number {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
 }
 
 /* Lightweight entrance reveal */
@@ -65,6 +118,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .letter-dot,
+  .dot-number {
+    animation: none;
   }
   .reveal-base {
     opacity: 1;

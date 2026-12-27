@@ -55,7 +55,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     <>
       <SoftwareApplicationJsonLd product={product} />
 
-      <section className="border-b border-slate-200 bg-white bg-grid-subtle py-16 sm:py-20">
+      <section className="bg-electric-100 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
